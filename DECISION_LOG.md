@@ -1,0 +1,16 @@
+# LegacyCare Decision Log
+
+Decisions record intentional choices and distinguish confirmed facts from
+pending questions. Revisit a decision when new repository or vendor evidence
+changes its assumptions.
+
+| ID | Date | Status | Decision | Rationale / evidence | Consequences / follow-up |
+|---|---|---|---|---|---|
+| D-001 | 2026-12-06 | ACCEPTED | Use `Implementation Roadmap.md` as the authoritative stage plan. | It is present, complete (1,323 lines), and defines the stated LegacyCare scope and ten sequential stages. The directive's exact filename `LegacyCare_Implementation_Stages.md` is absent. | Do not add a duplicate roadmap. Correct links and tracker records if the source document is intentionally renamed later. |
+| D-002 | 2026-12-06 | ACCEPTED | Treat the project as a controlled reconstruction unless legacy artifacts become available. | Repository inventory has no legacy CFML source, schema, runtime configuration, or operations documents. | Discovery must record evidence and unknowns; do not claim reverse engineering or known legacy behavior. |
+| D-003 | 2026-12-06 | ACCEPTED | Use synthetic data only; never commit production secrets or real healthcare information. | Explicit project and roadmap boundary. | Apply to seed data, tests, reports, logs, screenshots and migration fixtures. |
+| D-004 | 2026-12-06 | ACCEPTED | Require explicit user approval at each roadmap stage boundary. | User's sequential implementation and approval protocol. | Submit and pause after each stage; record approval before proceeding. |
+| D-005 | 2026-12-06 | ACCEPTED | Use short-lived `stage/<stage-id>-<slug>` or `fix/<slug>` branches, reviewed pull requests into `main`, and conventional commit subjects (`docs:`, `feat:`, `fix:`, `test:`, `chore:`). | The plan establishes a predictable workflow consistent with the observed `docs:` history. This is a project convention, not a claim that remote protections or required reviews are configured. | Apply prospectively; revisit if repository owners provide a different policy. |
+| D-006 | 2026-12-06 | OPEN | Select exact ColdFusion, Java, OS, PostgreSQL/JDBC and deployment combination. | Partial official evidence identifies CF2025 Update14 and Ubuntu24 LTS, but the current exact Java/database matrix and live compatibility are unverified. | Resolve in Stage 2 using official vendor support/licensing information before runtime deployment claims. |
+| D-007 | 2026-12-06 | OPEN | Choose reminder delivery channel, financial rules/currency and detailed workflow policies. | The roadmap provides candidate capabilities, not all business-rule values. | Record and test explicit decisions before implementing affected Stage 3/5/6 behavior. |
+| D-008 | 2026-12-06 | PROVISIONAL | Evaluate Adobe ColdFusion 2025 Update 14 on 64-bit Ubuntu 24 LTS using Adobe's native installer; do not select Docker unless an Adobe-maintained image, support terms and licensing are verified. | Adobe's current update page lists Update 14 and its system requirements list Ubuntu 24 LTS. The full Java/database matrix and complete deployment compatibility are not verified; the support-matrix link is for Update 8. | Candidate only. Obtain the current matrix, exact supported JDK and licensed runtime; verify PostgreSQL/JDBC and Nginx request path before adopting. |

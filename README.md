@@ -6,18 +6,29 @@ LegacyCare is a simulated enterprise application-modernization lab for a clinic 
 
 The project uses Adobe ColdFusion / CFML, PostgreSQL, Nginx, HTML, CSS, JavaScript, and a Linux deployment target. Docker must be used only if the selected runtime and supporting components are verified as compatible and supported.
 
-The repository is being implemented through the stages in [`Implementation Roadmap.md`](Implementation%20Roadmap.md). All test, demonstration, and seed data must be synthetic. This repository must not be represented as evidence of actual professional client work.
+The repository is being implemented through the stages in [`Implementation Roadmap.md`](Implementation%20Roadmap.md), with execution and approval status recorded in [`IMPLEMENTATION_TRACKER.md`](IMPLEMENTATION_TRACKER.md). The [`PROJECT_PLAN.md`](PROJECT_PLAN.md), [`DECISION_LOG.md`](DECISION_LOG.md), and [`RISK_REGISTER.md`](RISK_REGISTER.md) record governance, decisions, and risks. All test, demonstration, and seed data must be synthetic. This repository must not be represented as evidence of actual professional client work.
 
 ## Repository status
 
-This project is at Stage 0 — Project setup and governance. The implementation tracker is [`IMPLEMENTATION_TRACKER.md`](IMPLEMENTATION_TRACKER.md).
+Stage 0 and Stage 1 are approved. Stage 2 — Architecture and environment verification — is blocked on exact supported ColdFusion/JDK/database compatibility evidence and an authorized runtime with PostgreSQL/Nginx services.
 
 Current baseline:
 
 - No ColdFusion application source is implemented yet.
 - No PostgreSQL schema or migration is implemented yet.
-- No runtime or dependency versions have been verified yet.
+- No supported ColdFusion/deployment stack or dependency combination has been verified. Local tool versions are recorded in the discovery dependency inventory.
 - No real patient or production information is permitted.
+
+The roadmap is named `Implementation Roadmap.md` in this repository; it is the
+authoritative stage plan despite the alternate filename cited in the task
+directive. The current repository does not include legacy application source
+or a verified target operating environment, so legacy behavior and runtime
+compatibility must not be claimed as verified.
+
+The Stage 1 [`discovery report`](docs/discovery/DISCOVERY_REPORT.md),
+[`asset inventory`](docs/discovery/ASSET_INVENTORY.md), and
+[`current-state assessment`](docs/architecture/CURRENT_STATE.md) record the
+repository and development-container evidence, including known limitations.
 
 ## Technology
 
